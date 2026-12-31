@@ -1,0 +1,4 @@
+# Every Go module of escarcelle that has a repository of its own, and that repository.
+# The modules in escarcelle/lib need no line: with the line "* lib" every other path leads
+# there. It comes in when that repository is there.
+jellyapi jellyapi
