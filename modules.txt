@@ -2,3 +2,4 @@
 # The modules in escarcelle/lib need no line: with the line "* lib" every other path leads
 # there. It comes in when that repository is there.
 jellyapi jellyapi
+move-canary-lib move-canary-lib

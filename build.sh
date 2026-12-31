@@ -24,7 +24,7 @@ page() { # page <file> <path of the module, empty for all others> <repository, e
 others=
 while read -r path repository rest; do
   case $path in '' | '#'*) continue ;; esac
-  [[ $path =~ ^(\*|[a-z0-9]+(/[a-z0-9]+)*)$ && $repository =~ ^[a-z0-9.-]+$ && -z $rest ]] || {
+  [[ $path =~ ^(\*|[a-z0-9-]+(/[a-z0-9-]+)*)$ && $repository =~ ^[a-z0-9.-]+$ && -z $rest ]] || {
     echo "::error file=modules.txt::Not a module and its repository: $path $repository $rest"
     exit 1
   }
