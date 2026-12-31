@@ -6,6 +6,12 @@ The pages of <https://go.escarcelle.dev>. They tell Go in which repository of [e
 
 To look at the pages before that, run `bash build.sh site`.
 
+## Disclaimer
+
+This project is built with care and follows security best practices, but it is intended for personal / self-hosted use. No guarantees of fitness for production environments. Use at your own risk.
+
+This project was built with AI assistance. The human maintainer defines architecture, supervises implementation, and makes all final decisions.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
