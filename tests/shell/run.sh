@@ -6,21 +6,22 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 bash build.sh "$work/site"
 tag() { sed -n 's/.*<meta name="go-import" content="\([^"]*\)">.*/\1/p' "$1"; }
-while read -r path repository; do
-  want="go.escarcelle.dev/${path%%/*} git https://github.com/escarcelle/$repository"
+while read -r path repository folder; do
+  want="go.escarcelle.dev/${path%%/*} git https://github.com/escarcelle/$repository${folder:+ $folder}"
   [ "$(tag "$work/site/$path/index.html")" = "$want" ] || {
     echo "$path does not lead to $repository"
     exit 1
   }
-done < <(grep -Ev '^(#|\*|$)' modules.txt)
+done < <(grep -Ev '^(#|$)' modules.txt)
 
 cp build.sh "$work"
 cd "$work"
-printf '* lib\nanimap/mapread animap\n' >modules.txt
+printf 'mapread animap mapread\nmapread/v2 animap mapread\nlangtag/v2 langtag\n' >modules.txt
 bash build.sh all
-for f in index.html 404.html; do [ "$(tag "all/$f")" = 'go.escarcelle.dev git https://github.com/escarcelle/lib' ]; done
-[ "$(tag all/animap/mapread/index.html)" = 'go.escarcelle.dev/animap git https://github.com/escarcelle/animap' ]
-for bad in 'jellyapi' 'jelly"api jellyapi' '../x x' 'a b c'; do
+for f in index.html 404.html; do [ -s "all/$f" ] && [ -z "$(tag "all/$f")" ]; done
+for f in mapread mapread/v2; do [ "$(tag "all/$f/index.html")" = 'go.escarcelle.dev/mapread git https://github.com/escarcelle/animap mapread' ]; done
+[ "$(tag all/langtag/v2/index.html)" = 'go.escarcelle.dev/langtag git https://github.com/escarcelle/langtag' ]
+for bad in 'jellyapi' 'jelly"api jellyapi' '../x x' '* lib' 'animap/mapread animap' 'a b ../c' 'a b "c' 'a b c d'; do
   echo "$bad" >modules.txt
   ! bash build.sh "bad" >/dev/null || {
     echo "taken: $bad"

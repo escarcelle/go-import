@@ -2,7 +2,7 @@
 
 The pages of <https://go.escarcelle.dev>. They tell Go in which repository of [escarcelle](https://github.com/escarcelle) a module lies, so that `go get go.escarcelle.dev/jellyapi` works.
 
-`modules.txt` lists every module that has a repository of its own. A merge into `dev` publishes the pages a minute later. The modules of `escarcelle/lib` need no line: every path that is not in the list leads there, as soon as the line `* lib` is in it.
+`modules.txt` lists every module with its repository, and with its folder there when it is not at the top. The line `move-canary-part move-canary-lib part` says that `go.escarcelle.dev/move-canary-part` lies in the folder `part` of `escarcelle/move-canary-lib`, where its tags begin with that folder: `part/v1.0.0`. Go knows such a folder since 1.25. A merge into `dev` publishes the pages a minute later, and every path that is not in the list is answered with 404.
 
 To look at the pages before that, run `bash build.sh site`.
 
