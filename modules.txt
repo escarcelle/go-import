@@ -1,9 +1,11 @@
-# Every Go module of escarcelle that has a repository of its own, and that repository.
-# The modules in escarcelle/lib need no line: with the line "* lib" every other path leads
-# there. It comes in when that repository is there.
+# Every Go module of escarcelle: its path, its repository, and its folder there when it is not
+# at the top. The path never names the repository, so a module can move to another one and nobody
+# has to change a line. A line comes in when the repository is there and no old version is left
+# that says another path: Go's public store keeps for ever what it once found here.
 arrapi arrapi
 jellyapi jellyapi
 langtag langtag
 move-canary-lib move-canary-lib
+move-canary-part move-canary-lib part
 plexapi plexapi
 releasename releasename
