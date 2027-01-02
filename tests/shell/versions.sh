@@ -4,11 +4,12 @@
 set -euo pipefail
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+grep -Ev '^(#|$)' "${1:-modules.txt}" >"$work/list"
 bad=0
 while read -r path repository folder; do
   clone=$work/$repository
   # Blobs up to 20 kB hold every go.mod, and leave out the data that some of them carry.
-  [ -d "$clone" ] || git clone -q --bare --filter=blob:limit=20k "https://github.com/escarcelle/$repository.git" "$clone"
+  [ -d "$clone" ] || timeout 120 git clone -q --bare --filter=blob:limit=20k "https://github.com/escarcelle/$repository.git" "$clone"
   case $path in */v*) major=${path##*/v} ;; *) major='[01]' ;; esac
   git -C "$clone" tag --list "${folder:+$folder/}v$major.*" >"$work/tags"
   [ -s "$work/tags" ] || continue
@@ -19,5 +20,5 @@ while read -r path repository folder; do
     echo "::error file=modules.txt::$path: these versions of escarcelle/$repository do not have this path in their go.mod, and Go would find them: $old"
     bad=1
   }
-done < <(grep -Ev '^(#|$)' "${1:-modules.txt}")
+done <"$work/list"
 exit "$bad"
