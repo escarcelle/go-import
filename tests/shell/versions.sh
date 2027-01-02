@@ -13,7 +13,7 @@ while read -r path repository folder; do
   git -C "$clone" tag --list "${folder:+$folder/}v$major.*" >"$work/tags"
   [ -s "$work/tags" ] || continue
   mapfile -t tags <"$work/tags"
-  { git -C "$clone" grep -lE "^module \"?go\.escarcelle\.dev/${path//./\\.}\"?\$" "${tags[@]}" -- "${folder:+$folder/}go.mod" || [ $? = 1 ]; } | sed 's/:[^:]*$//' | sort >"$work/good"
+  { git -C "$clone" grep -lE "^module \"?go\.escarcelle\.dev/${path//./\\.}\"?([[:space:]]|\$)" "${tags[@]}" -- "${folder:+$folder/}go.mod" || [ $? = 1 ]; } | sed 's/:[^:]*$//' | sort >"$work/good"
   old=$(sort "$work/tags" | comm -23 - "$work/good" | tr '\n' ' ')
   [ -z "$old" ] || {
     echo "::error file=modules.txt::$path: these versions of escarcelle/$repository do not have this path in their go.mod, and Go would find them: $old"
