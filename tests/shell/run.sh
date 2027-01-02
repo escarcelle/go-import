@@ -14,6 +14,8 @@ while read -r path repository folder; do
   }
 done < <(grep -Ev '^(#|$)' modules.txt)
 
+bash tests/shell/versions.sh
+
 cp build.sh "$work"
 cd "$work"
 printf 'mapread animap mapread\nmapread/v2 animap mapread\nlangtag/v2 langtag\n' >modules.txt
